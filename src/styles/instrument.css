@@ -1,0 +1,1357 @@
+:root {
+  --chassis: #171E1B;
+  --chassis-deep: #0F1512;
+  --chassis-edge: #26322C;
+  --chassis-hi: #34433B;
+  --bakelite: #EFECE1;
+  --bakelite-aged: #E2DCCB;
+  --ink: #141615;
+  --sage: #5C7066;
+  --sage-light: #8EA498;
+  --signal: #E64818;
+  --signal-dark: #A5300D;
+  --brass: #C59D47;
+  --brass-dark: #876621;
+  --copper: #C86D44;
+
+  --font-tech: 'Archivo Narrow', 'Syne', sans-serif;
+  --font-display: 'Syne', 'Archivo Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #0B0F0D;
+  color: var(--bakelite);
+  font-family: var(--font-tech);
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Main 100dvh Physical Instrument Housing */
+.instrument-chassis {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  max-height: 940px;
+  background-color: var(--chassis);
+  border-left: 1px solid var(--chassis-edge);
+  border-right: 1px solid var(--chassis-edge);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: env(safe-area-inset-top, 0px) 14px env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.brushed-metal-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 40;
+  background-repeat: repeat;
+}
+
+/* Corner Machined Screws */
+.chassis-screw {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.screw-tl { top: 8px; left: 8px; }
+.screw-tr { top: 8px; right: 8px; }
+.screw-bl { bottom: 8px; left: 8px; }
+.screw-br { bottom: 8px; right: 8px; }
+
+/* TOP CROWN */
+.top-crown {
+  position: relative;
+  z-index: 10;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.punch-slot-housing {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  position: relative;
+}
+
+.punch-slot-groove {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 72px;
+  height: 4px;
+  background: var(--chassis-deep);
+  border-bottom: 1px solid var(--chassis-edge);
+}
+
+.punch-pull-tab {
+  appearance: none;
+  background: var(--bakelite);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-top: 2px solid var(--chassis-deep);
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  touch-action: none;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.punch-pull-tab:active {
+  transform: translateY(2px);
+  background: var(--bakelite-aged);
+}
+
+.tab-knurl {
+  width: 18px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sage) 0px,
+    var(--sage) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.tab-arrow {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--signal);
+}
+
+.vault-counter-aperture {
+  appearance: none;
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  box-shadow: inset 0 1px 0 #070A09;
+  color: var(--bakelite);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 5px 9px;
+  cursor: pointer;
+  min-width: 48px;
+  text-align: center;
+}
+
+.vault-counter-aperture:hover,
+.vault-counter-aperture:active {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+/* Control Bar */
+.control-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  border-top-color: #090C0B;
+}
+
+.brand-plate {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px;
+  border-right: 1px solid var(--chassis-edge);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  color: var(--bakelite);
+}
+
+.brand-serial {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--sage-light);
+}
+
+/* Physical Slide Toggle (VOLANTE / MUELLE) */
+.mode-slide-switch {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--sage-light);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.mode-opt {
+  transition: color 0.15s ease;
+}
+
+.instrument-chassis[data-mode="flywheel"] .mode-opt-left {
+  color: var(--bakelite);
+}
+
+.instrument-chassis[data-mode="spring"] .mode-opt-right {
+  color: var(--brass);
+}
+
+.mode-track {
+  position: relative;
+  width: 42px;
+  height: 18px;
+  background: #080C0A;
+  border: 1px solid var(--chassis-hi);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.mode-thumb {
+  width: 18px;
+  height: 12px;
+  background: var(--bakelite);
+  border: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+}
+
+.mode-thumb-notch {
+  width: 2px;
+  height: 8px;
+  background: var(--signal);
+}
+
+.instrument-chassis[data-mode="spring"] .mode-thumb {
+  transform: translateX(18px);
+  background: var(--brass);
+}
+
+/* Right Hardware Toggles (GIRO / SON) */
+.hardware-toggles {
+  display: flex;
+  gap: 5px;
+}
+
+.hw-toggle-btn {
+  appearance: none;
+  background: var(--chassis);
+  border: 1px solid var(--chassis-hi);
+  border-bottom-color: #090C0A;
+  color: var(--sage-light);
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.hw-toggle-btn .hw-led {
+  width: 5px;
+  height: 5px;
+  background: #2C3732;
+  border: 1px solid #090C0A;
+}
+
+.hw-toggle-btn.is-active {
+  color: var(--bakelite);
+  border-color: var(--brass-dark);
+}
+
+.hw-toggle-btn.is-active .hw-led {
+  background: var(--signal);
+}
+
+/* MAIN STAGE: Dial Bay + Noise Rail */
+.main-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 0;
+  align-items: stretch;
+}
+
+.dial-bay {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dial-telemetry-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.engraved-aperture {
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--bakelite);
+  white-space: nowrap;
+}
+
+.aperture-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--brass);
+}
+
+.brake-aperture {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.brake-aperture.is-engaged {
+  opacity: 1;
+}
+
+.brake-window {
+  width: 32px;
+  height: 7px;
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  position: relative;
+  overflow: hidden;
+}
+
+.brake-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--brass);
+  transition: width 0.15s linear;
+}
+
+.brake-label {
+  font-family: var(--font-tech);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+
+.dial-canvas-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#instrument-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#instrument-canvas:active {
+  cursor: grabbing;
+}
+
+.dial-footnote {
+  width: 100%;
+  text-align: center;
+  padding-top: 2px;
+}
+
+.engraved-caption {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: var(--sage-light);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* VERTICAL BROWN NOISE SHUTTER RAIL */
+.noise-rail {
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.noise-texture-cap {
+  appearance: none;
+  width: 100%;
+  background: var(--chassis);
+  border: 1px solid var(--chassis-hi);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.noise-texture-cap:active {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+.noise-channel-wrap {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 3px;
+  min-height: 0;
+}
+
+.noise-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--sage);
+  padding: 6px 0;
+}
+
+.noise-track {
+  position: relative;
+  background: #070A08;
+  border: 1px solid var(--chassis-hi);
+  overflow: hidden;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.noise-louvers {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    #1B2420 0px,
+    #1B2420 4px,
+    #070A08 4px,
+    #070A08 9px
+  );
+}
+
+/* Brass blade covers top-down when closed, retracts upward behind the ivory knob */
+.noise-shutter-blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 10px;
+  background: linear-gradient(90deg, #9F7C33 0%, #C59D47 50%, #99772E 100%);
+  border-bottom: 2px solid var(--bakelite);
+  pointer-events: none;
+}
+
+.noise-shutter-knob {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  height: 22px;
+  bottom: 0px;
+  background: var(--bakelite);
+  border: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.knob-groove {
+  width: 12px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.noise-rail-label {
+  font-family: var(--font-tech);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--sage-light);
+}
+
+/* BOTTOM DECK */
+.bottom-deck {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.deck-controls {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.anchor-guard {
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  padding: 4px;
+}
+
+.anchor-rocker {
+  appearance: none;
+  background: var(--signal);
+  border: 1px solid var(--ink);
+  border-bottom: 3px solid var(--signal-dark);
+  color: var(--bakelite);
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  display: block;
+}
+
+.anchor-rocker:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.rocker-bevel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rocker-index {
+  width: 6px;
+  height: 10px;
+  background: var(--bakelite);
+}
+
+.deck-right-bank {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.micro-plate {
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.plate-key {
+  font-family: var(--font-tech);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--sage);
+}
+
+.plate-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--bakelite);
+}
+
+.mini-switch {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--sage-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-switch .mini-led {
+  width: 5px;
+  height: 5px;
+  background: #2C3732;
+}
+
+.mini-switch.is-active {
+  color: var(--brass);
+}
+
+.mini-switch.is-active .mini-led {
+  background: var(--brass);
+}
+
+/* Seismograph Pull Tab */
+.seismo-pull-tab {
+  appearance: none;
+  margin: 0 26px;
+  background: var(--bakelite);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-bottom: 3px solid var(--chassis-deep);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  touch-action: none;
+}
+
+.seismo-pull-tab:active {
+  background: var(--bakelite-aged);
+}
+
+.seismo-grip {
+  width: 24px;
+  height: 4px;
+  border-top: 1px solid var(--sage);
+  border-bottom: 1px solid var(--sage);
+}
+
+.seismo-tab-arrow {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--signal);
+}
+
+/* HARDWARE DRAWERS (NO GLASSMORPHISM, NO FUZZY SHADOWS) */
+.hardware-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(11, 15, 13, 0.88);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.hardware-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-top {
+  justify-content: flex-start;
+  padding: 12px 14px;
+}
+
+.drawer-vault {
+  justify-content: center;
+  padding: 14px;
+}
+
+.drawer-bottom {
+  justify-content: flex-end;
+}
+
+/* Punch Card Sheet */
+.punch-card-sheet {
+  background: var(--bakelite);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(-20px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-top.is-open .punch-card-sheet {
+  transform: translateY(0);
+}
+
+.punch-card-sheet.is-retracting {
+  transform: translateY(-115%);
+  transition: transform 0.32s cubic-bezier(0.55, 0.05, 0.68, 0.53);
+}
+
+.card-sprocket-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px 4px;
+  border-bottom: 1px dashed var(--sage);
+}
+
+.card-sprocket-row span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--chassis-deep);
+  border: 1px solid var(--sage);
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+}
+
+.card-close-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.punch-input {
+  width: 100%;
+  background: #E6E2D5;
+  border: 1px solid var(--sage);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px;
+  resize: none;
+  outline: none;
+}
+
+.punch-input:focus {
+  border-color: var(--ink);
+}
+
+.punch-holes-preview {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 2px;
+  overflow: hidden;
+}
+
+.punch-hole-dot {
+  width: 6px;
+  height: 10px;
+  background: var(--chassis-deep);
+}
+
+.card-perforation-line {
+  border-top: 1px dashed var(--sage);
+}
+
+.punch-lever-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-char-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--sage);
+}
+
+.punch-lever-track {
+  position: relative;
+  flex: 1;
+  height: 32px;
+  background: var(--chassis-deep);
+  border: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2px 6px;
+  overflow: hidden;
+}
+
+.lever-track-label {
+  font-family: var(--font-tech);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sage-light);
+  pointer-events: none;
+}
+
+.punch-lever-knob {
+  appearance: none;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  bottom: 2px;
+  background: var(--brass);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 0 10px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* Punch Vault */
+.vault-frame {
+  background: var(--chassis);
+  border: 2px solid var(--chassis-hi);
+  padding: 12px;
+  max-height: 76dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--chassis-edge);
+  padding-bottom: 8px;
+}
+
+.vault-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vault-title {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--bakelite);
+}
+
+.vault-subtitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--sage-light);
+}
+
+.vault-cards-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  touch-action: pan-y;
+}
+
+.vault-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--sage-light);
+  border: 1px dashed var(--chassis-edge);
+}
+
+.vault-card {
+  position: relative;
+  background: var(--bakelite);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  touch-action: pan-y;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.vault-card.is-tearing {
+  transform: translateX(110%) rotate(4deg);
+  opacity: 0;
+}
+
+.vault-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--sage);
+}
+
+.vault-card-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.vault-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--sage);
+  padding-top: 5px;
+}
+
+.vault-card-holes {
+  display: flex;
+  gap: 3px;
+}
+
+.vault-card-holes span {
+  width: 4px;
+  height: 7px;
+  background: var(--ink);
+}
+
+.tear-card-btn {
+  appearance: none;
+  background: var(--chassis-deep);
+  color: var(--bakelite);
+  border: 1px solid var(--ink);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.tear-card-btn:active {
+  background: var(--signal);
+}
+
+/* Shared Mechanical Buttons */
+.hw-action-btn {
+  appearance: none;
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-hi);
+  color: var(--bakelite);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.hw-action-btn:active {
+  background: var(--chassis-edge);
+}
+
+.btn-danger-outline {
+  border-color: var(--signal-dark);
+  color: var(--signal);
+}
+
+.signal-push-key {
+  appearance: none;
+  background: var(--signal);
+  border: 1px solid var(--ink);
+  border-bottom: 3px solid var(--signal-dark);
+  color: var(--bakelite);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  padding: 11px 18px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.signal-push-key:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.brass-push-key {
+  appearance: none;
+  background: var(--brass);
+  border: 1px solid var(--ink);
+  border-bottom: 3px solid var(--brass-dark);
+  color: var(--ink);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.brass-push-key:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* ANCHOR 90s TUNNEL MODE */
+.anchor-tunnel {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: #0B0F0D;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.anchor-tunnel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tunnel-chassis {
+  border: 1px solid #232D28;
+  background: #0E1311;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tunnel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1E2723;
+  padding-bottom: 10px;
+}
+
+.tunnel-badge {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--signal);
+}
+
+.anchor-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tunnel-prompt {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--sage-light);
+}
+
+.tunnel-input {
+  width: 100%;
+  background: var(--bakelite);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 10px 11px;
+  outline: none;
+}
+
+.tunnel-active-task {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--bakelite);
+  border-left: 3px solid var(--signal);
+  padding-left: 10px;
+}
+
+.filament-housing {
+  width: 100%;
+  height: 46px;
+  background: #060807;
+  border: 1px solid #2A342F;
+  padding: 4px;
+}
+
+#filament-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.filament-caption {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+}
+
+.tunnel-complete-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+
+.tunnel-handoff-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* SEISMOGRAPH DRAWER */
+.seismo-frame {
+  background: var(--chassis);
+  border-top: 2px solid var(--brass-dark);
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 82dvh;
+}
+
+.seismo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.seismo-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.seismo-title {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--bakelite);
+}
+
+.seismo-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--sage-light);
+}
+
+.seismo-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tele-cell {
+  background: var(--chassis-deep);
+  border: 1px solid var(--chassis-edge);
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tele-k {
+  font-family: var(--font-tech);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sage);
+}
+
+.tele-v {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bakelite);
+}
+
+.seismo-paper-viewport {
+  width: 100%;
+  height: 210px;
+  background: var(--bakelite);
+  border: 2px solid var(--ink);
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+}
+
+#seismo-canvas {
+  display: block;
+  height: 100%;
+}
+
+.seismo-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--sage-light);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}
+
+.swatch-signal { background: var(--signal); }
+.swatch-brass { background: var(--brass); }
+.swatch-copper { background: var(--copper); }
+
+.seismo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.seismo-export-status {
+  min-height: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  text-align: right;
+}
+
+@media (max-height: 690px) {
+  .top-crown {
+    gap: 5px;
+  }
+  .control-bar {
+    padding: 5px 6px;
+  }
+  .main-stage {
+    padding: 4px 0;
+  }
+  .bottom-deck {
+    gap: 5px;
+  }
+  .anchor-rocker {
+    padding: 5px 11px;
+  }
+  .seismo-pull-tab {
+    padding: 4px 12px;
+  }
+  .seismo-paper-viewport {
+    height: 170px;
+  }
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#171E1B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="CUERDA: instrumento mecánico táctil 100% offline para regulación somática, foco sin dígitos estresantes y descarga de bucles mentales." />
+  <title>CUERDA · Instrumento Mecánico M-74</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main id="instrument-chassis" class="instrument-chassis" data-mode="flywheel">
+    <!-- Procedural brushed aluminum micro-texture layer (3% opacity, pointer-events: none) -->
+    <div id="brushed-metal-overlay" class="brushed-metal-overlay" aria-hidden="true"></div>
+
+    <!-- Corner countersunk slotted machine screws -->
+    <svg class="chassis-screw screw-tl" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.5" fill="#1F2824" stroke="#0C100E" stroke-width="1.2" />
+      <circle cx="9" cy="9" r="5.5" fill="#2A3631" stroke="#3B4B44" stroke-width="0.6" />
+      <line x1="4.5" y1="6.5" x2="13.5" y2="11.5" stroke="#0C100E" stroke-width="1.6" />
+    </svg>
+    <svg class="chassis-screw screw-tr" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.5" fill="#1F2824" stroke="#0C100E" stroke-width="1.2" />
+      <circle cx="9" cy="9" r="5.5" fill="#2A3631" stroke="#3B4B44" stroke-width="0.6" />
+      <line x1="5" y1="12" x2="13" y2="6" stroke="#0C100E" stroke-width="1.6" />
+    </svg>
+    <svg class="chassis-screw screw-bl" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.5" fill="#1F2824" stroke="#0C100E" stroke-width="1.2" />
+      <circle cx="9" cy="9" r="5.5" fill="#2A3631" stroke="#3B4B44" stroke-width="0.6" />
+      <line x1="4" y1="9.5" x2="14" y2="8.5" stroke="#0C100E" stroke-width="1.6" />
+    </svg>
+    <svg class="chassis-screw screw-br" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="7.5" fill="#1F2824" stroke="#0C100E" stroke-width="1.2" />
+      <circle cx="9" cy="9" r="5.5" fill="#2A3631" stroke="#3B4B44" stroke-width="0.6" />
+      <line x1="6.5" y1="4.5" x2="11.5" y2="13.5" stroke="#0C100E" stroke-width="1.6" />
+    </svg>
+
+    <!-- TOP CROWN: Punch Card Slot + Hardware Control Bar -->
+    <header class="top-crown">
+      <div class="punch-slot-housing">
+        <div class="punch-slot-groove" aria-hidden="true"></div>
+        <button id="btn-park-loop" class="punch-pull-tab" type="button" aria-label="Aparcar pensamiento en bucle">
+          <span class="tab-knurl" aria-hidden="true"></span>
+          <span class="tab-label">APARCAR BUCLE</span>
+          <span class="tab-arrow" aria-hidden="true">▼</span>
+        </button>
+        <button id="btn-vault-count" class="vault-counter-aperture" type="button" aria-label="Abrir bóveda de tarjetas perforadas">
+          <span id="vault-count-text">[00]</span>
+        </button>
+      </div>
+
+      <div class="control-bar">
+        <div class="brand-plate">
+          <h1 class="brand-title">CUERDA</h1>
+          <span class="brand-serial">M-74 · CH</span>
+        </div>
+
+        <button id="mode-switch" class="mode-slide-switch" type="button" role="switch" aria-checked="false" aria-label="Conmutar entre modo Volante y modo Muelle">
+          <span class="mode-opt mode-opt-left">VOLANTE</span>
+          <span class="mode-track">
+            <span class="mode-thumb">
+              <span class="mode-thumb-notch"></span>
+            </span>
+          </span>
+          <span class="mode-opt mode-opt-right">MUELLE</span>
+        </button>
+
+        <div class="hardware-toggles">
+          <button id="btn-gyro" class="hw-toggle-btn" type="button" aria-pressed="false" aria-label="Modular filtro acústico con giroscopio">
+            <span class="hw-led"></span>
+            <span class="hw-cap">GIRO</span>
+          </button>
+          <button id="btn-sound" class="hw-toggle-btn is-active" type="button" aria-pressed="true" aria-label="Alternar sonido mecánico">
+            <span class="hw-led"></span>
+            <span class="hw-cap">SON</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE: Dial Canvas + Right Vertical Brown Noise Shutter -->
+    <section class="main-stage">
+      <div class="dial-bay">
+        <div class="dial-telemetry-top">
+          <div id="status-readout" class="engraved-aperture">
+            <span class="aperture-dot"></span>
+            <span id="status-readout-text">VOLANTE · LIBRE</span>
+          </div>
+          <div id="brake-indicator" class="brake-aperture" aria-live="polite">
+            <span class="brake-window">
+              <span id="brake-fill" class="brake-fill"></span>
+            </span>
+            <span class="brake-label">FRENO MAGNÉTICO</span>
+          </div>
+        </div>
+
+        <div id="dial-canvas-wrap" class="dial-canvas-wrap">
+          <canvas id="instrument-canvas"></canvas>
+        </div>
+
+        <div class="dial-footnote">
+          <span id="dial-hint-text" class="engraved-caption">ARRASTRE: GIRAR · 2–3 DEDOS / SHIFT: CUERDAS</span>
+        </div>
+      </div>
+
+      <!-- Vertical Brown Noise Shutter -->
+      <aside id="noise-rail" class="noise-rail" aria-label="Obturador de ruido marrón">
+        <button id="btn-noise-texture" class="noise-texture-cap" type="button" aria-label="Cambiar textura acústica">
+          <span id="noise-texture-label">MARRÓN</span>
+        </button>
+
+        <div class="noise-channel-wrap">
+          <div class="noise-scale" aria-hidden="true">
+            <span>10</span>
+            <span>8</span>
+            <span>6</span>
+            <span>4</span>
+            <span>2</span>
+            <span>0</span>
+          </div>
+
+          <div id="noise-track" class="noise-track" role="slider" aria-label="Apertura obturador de ruido" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" tabindex="0">
+            <div class="noise-louvers" aria-hidden="true"></div>
+            <div id="noise-shutter-blade" class="noise-shutter-blade"></div>
+            <div id="noise-shutter-knob" class="noise-shutter-knob">
+              <span class="knob-groove"></span>
+              <span class="knob-groove"></span>
+              <span class="knob-groove"></span>
+            </div>
+          </div>
+        </div>
+
+        <span class="noise-rail-label">RUIDO</span>
+      </aside>
+    </section>
+
+    <!-- BOTTOM CONTROL DECK + SEISMOGRAPH LIP -->
+    <footer class="bottom-deck">
+      <div class="deck-controls">
+        <div class="anchor-guard">
+          <button id="btn-anchor-toggle" class="anchor-rocker" type="button" aria-label="Activar interruptor Ancla 90 segundos">
+            <span class="rocker-bevel">
+              <span class="rocker-index"></span>
+              <span class="rocker-text">ANCLA 90s</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="deck-right-bank">
+          <div class="micro-plate">
+            <span class="plate-key">ESCAPE</span>
+            <button id="btn-tick-toggle" class="mini-switch is-active" type="button" aria-pressed="true" aria-label="Activar o silenciar latido mecánico del escape">
+              <span class="mini-led"></span>
+              <span id="tick-toggle-label">LATIDO</span>
+            </button>
+          </div>
+          <div class="micro-plate">
+            <span class="plate-key">REGISTRO</span>
+            <span id="mini-cycle-counter" class="plate-mono">00 CICLOS</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-seismo-tab" class="seismo-pull-tab" type="button" aria-label="Desplegar rollo del sismógrafo">
+        <span class="seismo-grip" aria-hidden="true"></span>
+        <span class="seismo-tab-title">SISMÓGRAFO</span>
+        <span class="seismo-tab-arrow" aria-hidden="true">▲</span>
+      </button>
+    </footer>
+
+    <!-- OVERLAY 1: PUNCH CARD FEEDER (APARCAR BUCLE) -->
+    <section id="punch-feeder" class="hardware-drawer drawer-top" aria-hidden="true" aria-label="Perforadora de bucles">
+      <div class="punch-card-sheet">
+        <div class="card-sprocket-row" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="card-header-row">
+          <span class="card-code">TARJETA DE BUCLE · MAX 100</span>
+          <button id="btn-close-feeder" class="card-close-btn" type="button" aria-label="Retraer ranura">CERRAR</button>
+        </div>
+        <textarea id="punch-input" class="punch-input" maxlength="100" rows="2" placeholder="Anota el pensamiento en bucle para aparcarlo..."></textarea>
+        <div id="punch-holes-preview" class="punch-holes-preview" aria-hidden="true"></div>
+        <div class="card-perforation-line" aria-hidden="true"></div>
+        <div class="punch-lever-row">
+          <span id="punch-char-count" class="card-char-count">000/100</span>
+          <div id="punch-lever-track" class="punch-lever-track">
+            <span class="lever-track-label">DESLIZAR PARA PERFORAR</span>
+            <button id="btn-punch-lever" class="punch-lever-knob" type="button" aria-label="Perforar y aparcar tarjeta">
+              <span>PERFORAR →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 2: PUNCH CARD VAULT (BÓVEDA) -->
+    <section id="punch-vault" class="hardware-drawer drawer-vault" aria-hidden="true" aria-label="Bóveda de tarjetas perforadas">
+      <div class="vault-frame">
+        <header class="vault-header">
+          <div class="vault-title-group">
+            <span class="vault-title">BÓVEDA DE BUCLES</span>
+            <span id="vault-subtitle" class="vault-subtitle">DESLIZA UNA TARJETA PARA RASGARLA</span>
+          </div>
+          <button id="btn-close-vault" class="hw-action-btn" type="button">CERRAR</button>
+        </header>
+        <div id="vault-cards-list" class="vault-cards-list"></div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 3: ANCHOR 90s TUNNEL MODE -->
+    <section id="anchor-tunnel" class="anchor-tunnel" aria-hidden="true" aria-label="Modo túnel Ancla 90 segundos">
+      <div class="tunnel-chassis">
+        <header class="tunnel-header">
+          <span class="tunnel-badge">ANCLA · 90 SEGUNDOS</span>
+          <button id="btn-anchor-cancel" class="hw-action-btn" type="button">ABORTAR</button>
+        </header>
+
+        <!-- Phase A: Input micro-action -->
+        <div id="anchor-phase-input" class="anchor-phase">
+          <label class="tunnel-prompt" for="anchor-micro-input">MICRO-ACCIÓN ÚNICA DE ARRANQUE</label>
+          <input id="anchor-micro-input" class="tunnel-input" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+          <div class="tunnel-actions">
+            <button id="btn-anchor-start" class="signal-push-key" type="button">ENCENDER FILAMENTO</button>
+          </div>
+        </div>
+
+        <!-- Phase B: Active 90s Filament (ZERO countdown digits) -->
+        <div id="anchor-phase-active" class="anchor-phase is-hidden">
+          <p id="anchor-active-task" class="tunnel-active-task"></p>
+          <div class="filament-housing">
+            <canvas id="filament-canvas"></canvas>
+          </div>
+          <span class="filament-caption">FILAMENTO TÉRMICO ACTIVO · SIN CUENTA NUMÉRICA</span>
+          <div class="tunnel-actions">
+            <button id="btn-anchor-done" class="signal-push-key" type="button">HECHO</button>
+          </div>
+        </div>
+
+        <!-- Phase C: Release & Hand-off -->
+        <div id="anchor-phase-complete" class="anchor-phase is-hidden">
+          <span class="tunnel-complete-stamp">INERCIA ROTA · PESTILLO LIBERADO</span>
+          <p id="anchor-complete-task" class="tunnel-active-task"></p>
+          <div class="tunnel-handoff-actions">
+            <button id="btn-anchor-engage-spring" class="brass-push-key" type="button">ENGANCHAR MUELLE (15m)</button>
+            <button id="btn-anchor-return" class="hw-action-btn" type="button">VOLVER AL INSTRUMENTO</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY 4: SEISMOGRAPH PAPER ROLL DRAWER -->
+    <section id="seismo-drawer" class="hardware-drawer drawer-bottom" aria-hidden="true" aria-label="Rollo de sismógrafo">
+      <div class="seismo-frame">
+        <header class="seismo-header">
+          <div class="seismo-title-block">
+            <span class="seismo-title">SISMÓGRAFO DE RITMO</span>
+            <span class="seismo-sub">REGISTRO MECÁNICO CONTINUO · SIN PUNTUACIONES</span>
+          </div>
+          <button id="btn-close-seismo" class="hw-action-btn" type="button">PLEGAR</button>
+        </header>
+
+        <div class="seismo-telemetry-strip">
+          <div class="tele-cell">
+            <span class="tele-k">CICLOS</span>
+            <span id="seismo-stat-cycles" class="tele-v">00</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-k">BAJO CUERDA</span>
+            <span id="seismo-stat-spring" class="tele-v">00m</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-k">ANCLAS</span>
+            <span id="seismo-stat-anchors" class="tele-v">00</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-k">DESCARGAS</span>
+            <span id="seismo-stat-snaps" class="tele-v">00</span>
+          </div>
+        </div>
+
+        <div id="seismo-paper-viewport" class="seismo-paper-viewport">
+          <canvas id="seismo-canvas"></canvas>
+        </div>
+
+        <div class="seismo-legend">
+          <span class="legend-item"><i class="swatch swatch-signal"></i>VOLANTE / ANCLA</span>
+          <span class="legend-item"><i class="swatch swatch-brass"></i>MUELLE</span>
+          <span class="legend-item"><i class="swatch swatch-copper"></i>ALFILER / CUERDAS</span>
+        </div>
+
+        <footer class="seismo-actions">
+          <button id="btn-purge-seismo" class="hw-action-btn btn-danger-outline" type="button">PURGAR REGISTRO</button>
+          <button id="btn-print-ficha" class="brass-push-key" type="button">IMPRIMIR FICHA</button>
+        </footer>
+        <div id="seismo-export-status" class="seismo-export-status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

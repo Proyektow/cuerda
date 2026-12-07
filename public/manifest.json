@@ -1,0 +1,30 @@
+{
+  "name": "CUERDA · Instrumento Mecánico",
+  "short_name": "CUERDA",
+  "description": "Instrumento mecánico táctil offline para regulación somática, foco sin dígitos y descarga de bucles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171E1B",
+  "theme_color": "#171E1B",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
